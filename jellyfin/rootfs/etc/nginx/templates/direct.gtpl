@@ -1,5 +1,6 @@
 server {
     listen {{ .port }} default_server;
+    listen [::]:{{ .port }} default_server;
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
@@ -16,6 +17,7 @@ server {
 {{ if .ssl }}
 server {
     listen {{ .ssl_port }} default_server ssl;
+    listen [::]:{{ .ssl_port }} default_server ssl;
     http2 on;
 
     include /etc/nginx/includes/server_params.conf;
