@@ -4,6 +4,9 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     location / {
         allow   172.30.32.2;
         deny    all;
@@ -21,9 +24,9 @@ server {
         # its own listening port, which is not the port the browser is talking
         # to.
         absolute_redirect off;
-        proxy_redirect http://$http_host/ $http_x_ingress_path/;
-        proxy_redirect https://$http_host/ $http_x_ingress_path/;
-        proxy_redirect / $http_x_ingress_path/;
+        proxy_redirect http://$http_host/ $ingress_prefix/;
+        proxy_redirect https://$http_host/ $ingress_prefix/;
+        proxy_redirect / $ingress_prefix/;
 
         proxy_pass http://backend;
     }
