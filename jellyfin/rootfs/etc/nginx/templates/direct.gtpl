@@ -7,8 +7,6 @@ server {
 
     # Served from the root here, so nothing that makes the Ingress path work
     # applies and Jellyfin's own login is what guards it.
-    proxy_redirect off;
-
     location / {
         proxy_pass http://backend;
     }
@@ -26,8 +24,6 @@ server {
 
     ssl_certificate /ssl/{{ .certfile }};
     ssl_certificate_key /ssl/{{ .keyfile }};
-
-    proxy_redirect off;
 
     location / {
         proxy_pass http://backend;
