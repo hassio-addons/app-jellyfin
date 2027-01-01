@@ -10,5 +10,5 @@
 # take a while over that.
 bashio::net.wait_for 48096 127.0.0.1 900
 
-bashio::log.info 'Starting NGINX...'
+bashio::log.info "Starting NGINX..."
 exec nginx
