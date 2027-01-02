@@ -16,15 +16,14 @@ set_network() {
 
     if [[
         "$(xmlstarlet select --template --value-of \
-            "count(/NetworkConfiguration/${key})" "${NETWORK}")" -gt 0
-    ]]; then
+            "count(/NetworkConfiguration/${key})" "${NETWORK}")" -gt 0 ]]; then
         xmlstarlet edit --inplace \
             --update "/NetworkConfiguration/${key}" --value "${value}" \
             "${NETWORK}"
     else
         xmlstarlet edit --inplace \
             --subnode "/NetworkConfiguration" --type elem \
-                --name "${key}" --value "${value}" \
+            --name "${key}" --value "${value}" \
             "${NETWORK}"
     fi
 }
@@ -37,7 +36,7 @@ mkdir -p /config/config
 if ! bashio::fs.file_exists "${NETWORK}"; then
     bashio::log.info 'First run! Setting up the network configuration...'
 
-    cat > "${NETWORK}" <<-'EOF'
+    cat > "${NETWORK}" <<- 'EOF'
 		<?xml version="1.0" encoding="utf-8"?>
 		<NetworkConfiguration>
 		</NetworkConfiguration>
@@ -65,22 +64,22 @@ xmlstarlet edit --inplace \
     --delete "/NetworkConfiguration/KnownProxies" \
     --subnode "/NetworkConfiguration" --type elem --name "KnownProxies" \
     --subnode "/NetworkConfiguration/KnownProxies" --type elem \
-        --name "string" --value "127.0.0.1" \
+    --name "string" --value "127.0.0.1" \
     "${NETWORK}"
 
 # Jellyfin has a level of its own for every one this app knows. It reads them
 # from a file of its own, which it never writes to, so this app owns it.
 log_level="Information"
 case "$(bashio::string.lower "$(bashio::config 'log_level' 'info')")" in
-    trace)              log_level="Verbose" ;;
-    debug)              log_level="Debug" ;;
-    info|notice)        log_level="Information" ;;
-    warning)            log_level="Warning" ;;
-    error)              log_level="Error" ;;
-    fatal)              log_level="Fatal" ;;
+    trace) log_level="Verbose" ;;
+    debug) log_level="Debug" ;;
+    info | notice) log_level="Information" ;;
+    warning) log_level="Warning" ;;
+    error) log_level="Error" ;;
+    fatal) log_level="Fatal" ;;
 esac
 
-cat > /config/config/logging.json <<-EOF
+cat > /config/config/logging.json <<- EOF
 	{
 	    "Serilog": {
 	        "MinimumLevel": {
